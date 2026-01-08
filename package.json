@@ -1,0 +1,57 @@
+{
+  "name": "twitter-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for posting tweets to Twitter/X with OAuth 2.0 and OAuth 1.0a support, plus AI image generation",
+  "type": "module",
+  "main": "src/mcp-server/index.js",
+  "bin": {
+    "twitter-mcp": "src/mcp-server/index.js",
+    "generate-image-mcp": "src/mcp-server/generate-image.js",
+    "setup-oauth2": "src/auth/oauth2-setup.js",
+    "setup-oauth1": "src/auth/oauth1-setup.js",
+    "setup-gemini": "src/auth/gemini-setup.js"
+  },
+  "scripts": {
+    "start": "node src/mcp-server/index.js",
+    "start:image": "node src/mcp-server/generate-image.js",
+    "setup-oauth2": "node src/auth/oauth2-setup.js",
+    "setup-oauth1": "node src/auth/oauth1-setup.js",
+    "setup-gemini": "node src/auth/gemini-setup.js",
+    "setup": "npm run setup-oauth2 && npm run setup-oauth1",
+    "setup:all": "npm run setup-oauth2 && npm run setup-oauth1 && npm run setup-gemini",
+    "test": "echo \"No tests specified yet\" && exit 0"
+  },
+  "keywords": [
+    "twitter",
+    "mcp",
+    "model-context-protocol",
+    "oauth",
+    "oauth2",
+    "oauth1",
+    "tweet",
+    "social-media",
+    "gemini",
+    "ai",
+    "image-generation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^0.3.1",
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "axios": "^1.7.9",
+    "form-data": "^4.0.1",
+    "oauth-1.0a": "^2.2.6",
+    "open": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/twitter-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/twitter-mcp-server/issues"
+  }
+}
